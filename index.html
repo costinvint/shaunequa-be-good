@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaunequa Be Good — Administrative-Action Edition</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Psychological Horror & Fire Alarm Fullscreen Overlays -->
+    <div id="sanity-vignette" aria-hidden="true"></div>
+    <div id="fire-alarm-overlay" aria-hidden="true"></div>
+
+    <div id="app-shell">
+        <!-- Top HUD Bar -->
+        <header id="hud-bar">
+            <div class="hud-brand">
+                <div class="hud-week-badge" id="hud-week-code">WEEK 1 • The Basics</div>
+                <div class="hud-theme-name" id="hud-week-sub">Click stations or WASD + Space</div>
+            </div>
+
+            <div class="stress-panel">
+                <div class="stress-header">
+                    <span id="stress-tier-label">COOL &amp; COLLECTED</span>
+                    <span id="resolve-pill"></span>
+                </div>
+                <div class="stress-track" title="Resolve Test triggers at 100 • Heart Attack at 200">
+                    <div class="stress-midpoint" title="100 — Resolve Test"></div>
+                    <div id="stress-bar-fill"></div>
+                    <div id="stress-bar-text">10 / 200</div>
+                </div>
+            </div>
+
+            <div class="hud-stats">
+                <div class="stat-chip">
+                    <div class="stat-label">Shift Clock</div>
+                    <div class="stat-val" id="hud-clock">2:45</div>
+                </div>
+                <div class="stat-chip">
+                    <div class="stat-label">Admissions</div>
+                    <div class="stat-val quota" id="hud-quota">0 / 3</div>
+                </div>
+                <div class="stat-chip">
+                    <div class="stat-label">Wallet</div>
+                    <div class="stat-val cash" id="hud-cash">$0</div>
+                </div>
+            </div>
+
+            <div class="hud-actions">
+                <button type="button" class="icon-btn" id="mute-btn" aria-label="Toggle Sound">🔊 Sound</button>
+                <button type="button" class="icon-btn" id="pause-btn" aria-label="Pause Game">⏸ Pause</button>
+                <button type="button" class="icon-btn" id="menu-btn" aria-label="Week Select">📋 Weeks</button>
+            </div>
+        </header>
+
+        <!-- Main Office Stage + Clipboard Sidebar -->
+        <main id="main-stage">
+            <section id="office-wrapper" aria-label="Office Floor">
+                <canvas id="office-canvas" width="840" height="560"></canvas>
+                <div id="event-banner" aria-live="polite"></div>
+                <div id="resolve-banner" aria-live="assertive">
+                    <div class="resolve-kicker">Shaunequa’s Resolve Is Tested...</div>
+                    <div class="resolve-title"></div>
+                    <div class="resolve-desc"></div>
+                </div>
+            </section>
+
+            <aside id="side-panel">
+                <div class="panel-card">
+                    <h2 class="panel-title"><span>Shaunequa’s Hands</span></h2>
+                    <div id="carrying-box">
+                        <span class="carry-tag">🙌 Hands Free</span>
+                        <span class="carry-sub">Click a glowing station to get started.</span>
+                    </div>
+                    <div class="supply-grid">
+                        <div class="supply-pill"><span>📄 Paper</span><strong id="sup-paper">8/8</strong></div>
+                        <div class="supply-pill"><span>🖨️ Toner</span><strong id="sup-toner">8/8</strong></div>
+                    </div>
+                </div>
+
+                <div class="panel-card panel-card-grow">
+                    <h2 class="panel-title"><span>Active Queue &amp; Alerts</span></h2>
+                    <div id="task-list-items"></div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Controls Footer -->
+        <footer id="controls-footer">
+            <div>
+                <strong>Core Loop:</strong>
+                🖨️ Collect Referral → 💻 Verify Docs &amp; Book Calendar → 🩺 ID Photo Shoot → 🎉 Admitted!
+            </div>
+            <div>
+                Move: <span class="kbd">Click</span> or <span class="kbd">WASD</span> •
+                Interact: <span class="kbd">Space</span> / <span class="kbd">E</span> •
+                Pause: <span class="kbd">P</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ======================================================================
+         NATIVE <dialog> MODALS (Modern Web Guidance compliant)
+         ====================================================================== -->
+
+    <!-- 1. Welcome & Week Select Modal -->
+    <dialog id="welcome-dialog" aria-labelledby="welcome-title" closedby="none">
+        <div class="dialog-surface">
+            <div class="dialog-header">
+                <h1 id="welcome-title">✨ Shaunequa Be Good</h1>
+                <div style="font-family:var(--font-mono);font-size:0.9rem;color:#fbbf24;">
+                    Wallet: <strong id="welcome-cash">$0</strong>
+                </div>
+            </div>
+            <div class="dialog-body">
+                <div class="welcome-hero">
+                    <div class="welcome-copy">
+                        <span class="tagline-pill">Administrative-Action Hybrid</span>
+                        <p>
+                            Survive the bureaucratic chaos of healthcare admissions! Juggle real-time office hazards,
+                            <em>Papers, Please</em>–style insurance audits, angry phone calls, and a psychological
+                            <strong>Keep Your Cool</strong> stress meter.
+                        </p>
+                        <p style="font-size:0.84rem;color:#a6a2c7;">
+                            At <strong>100 Stress</strong>, Shaunequa faces a <strong>Resolve Test</strong> (Affliction vs. Virtue).
+                            Hit <strong>200 Stress</strong> and it’s a Heart Attack! Use the <strong>Break Room</strong> to sip coffee —
+                            but remember, the shift clock keeps ticking.
+                        </p>
+                        <div class="loop-steps">
+                            <div class="loop-step"><strong>1. Print &amp; Restock</strong>Grab referrals at Printer; fix jams &amp; restock from Supply.</div>
+                            <div class="loop-step"><strong>2. Verify &amp; Book</strong>Spot mismatches at Desk, then fit Schedule Tetris blocks.</div>
+                            <div class="loop-step"><strong>3. Photo &amp; Census</strong>Snap smiling ID photos at Clinical &amp; fix Census alerts.</div>
+                            <div class="loop-step"><strong>4. MLTSS Boss</strong>Rare 3-stage gauntlet worth +5 Admissions &amp; $150!</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="panel-title"><span>Select Your Shift</span></div>
+                        <div class="week-grid" id="week-selector"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-ghost" id="reset-save-btn">Reset Progress</button>
+                <button type="button" class="btn btn-primary" id="start-shift-btn" autofocus>Start Shift →</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- 2. Dynamic Mini-Game Modal -->
+    <dialog id="minigame-dialog" aria-labelledby="mg-title" closedby="none">
+        <div class="dialog-surface">
+            <div class="dialog-header">
+                <h1 id="mg-title">MINI-GAME</h1>
+                <div class="mg-header-meta">
+                    <span id="mg-live-alert" class="mg-live-alert"></span>
+                    <div class="mg-mini-stress" title="Office time keeps running while you focus!">
+                        <span>COOL</span>
+                        <div class="mg-mini-stress-bar">
+                            <div class="mg-mini-stress-fill" id="mg-stress-fill"></div>
+                        </div>
+                        <span id="mg-stress-val" style="font-family:var(--font-mono);">10%</span>
+                    </div>
+                    <button type="button" class="btn btn-ghost" id="mg-step-away-btn" style="padding:6px 12px;font-size:0.8rem;">Step Away</button>
+                </div>
+            </div>
+            <div class="dialog-body" id="mg-body"></div>
+        </div>
+    </dialog>
+
+    <!-- 3. Day Complete & Upgrade Store Modal -->
+    <dialog id="summary-dialog" aria-labelledby="sum-title" closedby="none">
+        <div class="dialog-surface">
+            <div class="dialog-header">
+                <h1 id="sum-title">✅ WEEK COMPLETE!</h1>
+                <div style="font-family:var(--font-mono);color:#fbbf24;font-weight:800;">
+                    Wallet: <span id="sum-wallet">$0</span>
+                </div>
+            </div>
+            <div class="dialog-body">
+                <div class="summary-grid">
+                    <div class="summary-tile">
+                        <div class="stat-label">Admissions</div>
+                        <div class="val" id="sum-admissions">0 / 3</div>
+                    </div>
+                    <div class="summary-tile">
+                        <div class="stat-label">Shift Earnings</div>
+                        <div class="val" style="color:#fbbf24;" id="sum-earned">$0</div>
+                    </div>
+                    <div class="summary-tile">
+                        <div class="stat-label">Cool Bonus</div>
+                        <div class="val" style="color:#38bdf8;" id="sum-cool-bonus">+$0</div>
+                    </div>
+                    <div class="summary-tile">
+                        <div class="stat-label">Status</div>
+                        <div class="val" style="color:#a78bfa;">PROMOTED</div>
+                    </div>
+                </div>
+
+                <h2 class="panel-title" style="margin-bottom:10px;"><span>🛍️ Office Upgrade Store (Persists Across Shifts)</span></h2>
+                <div class="upgrade-grid" id="upgrade-grid"></div>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-ghost" id="replay-week-btn">Replay Shift</button>
+                <button type="button" class="btn btn-primary" id="next-week-btn" autofocus>Next Week →</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- 4. Game Over / Shift Failed Modal -->
+    <dialog id="gameover-dialog" aria-labelledby="go-title" closedby="none">
+        <div class="dialog-surface" style="max-width:480px;">
+            <div class="dialog-header">
+                <h1 id="go-title" style="color:#f87171;">SHIFT FAILED</h1>
+            </div>
+            <div class="dialog-body">
+                <p id="go-desc" style="margin:0;line-height:1.55;font-size:0.96rem;"></p>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-ghost" id="gameover-menu-btn">Week Select</button>
+                <button type="button" class="btn btn-danger" id="retry-shift-btn" autofocus>Retry Shift</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- 5. Pause Modal -->
+    <dialog id="pause-dialog" aria-labelledby="pause-title" closedby="closerequest">
+        <div class="dialog-surface" style="max-width:440px;">
+            <div class="dialog-header">
+                <h1 id="pause-title">⏸ Shift Paused</h1>
+            </div>
+            <div class="dialog-body">
+                <p style="margin:0 0 10px;line-height:1.5;font-size:0.9rem;color:#d6d3ed;">
+                    Take a breather! Remember:
+                </p>
+                <ul style="margin:0;padding-left:18px;font-size:0.86rem;line-height:1.6;color:#a6a2c7;">
+                    <li>Click two matching fields (or a field + Rulebook rule) in Document Verification to flag discrepancies.</li>
+                    <li>Correctly <strong>DENYING</strong> a bad referral awards a Compliance Bounty &amp; Quota credit!</li>
+                    <li>Rest in the <strong>Break Room</strong> before hitting 100 Stress (or gamble on a Virtue!).</li>
+                </ul>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-primary" id="resume-btn" autofocus>Resume Shift</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Classic scripts loaded in order so double-clicking index.html works over file:// with zero CORS issues -->
+    <script src="js/audio.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/minigames.js"></script>
+    <script src="js/game.js"></script>
+</body>
+
+</html>
